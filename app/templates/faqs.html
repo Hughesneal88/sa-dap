@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card prose">
+    <h2>Where does the data come from?</h2>
+    <p>
+        All data comes from the sensors.AFRICA API v2
+        (<code>{{ base_url }}</code>). The dashboard reads aggregated statistics for a
+        city and raw readings for a station. It never changes data.
+    </p>
+
+    <h2>Why can I only pick a city, not a single station, for the charts?</h2>
+    <p>
+        The statistics endpoint (<code>/v2/data/stats/air/</code>) groups data by city
+        and measurement type. Station level data is available as raw readings, and the
+        Daily page lets you download that for one station.
+    </p>
+
+    <h2>What does AQI mean, and where is PM10?</h2>
+    <p>
+        AQI is the United States EPA air quality index. The dashboard converts PM2.5,
+        PM1 and PM10 concentrations from µg/m³ to AQI with the EPA breakpoints. The
+        statistics endpoint supports PM2.5, PM1, humidity and temperature. PM10 (P0) is
+        part of the raw downloads.
+    </p>
+
+    <h2>Which time zone are the timestamps in?</h2>
+    <p>
+        All timestamps are UTC, the same as the API. A “day” on the Daily page starts at
+        00:00 UTC.
+    </p>
+
+    <h2>Why do some days or months show no data?</h2>
+    <p>
+        Sensors can be offline, moved or repaired. A city with no active station does
+        not produce statistics for that period.
+    </p>
+
+    <h2>How much data can I download?</h2>
+    <p>
+        The download button on each page saves the data that is currently on the screen.
+        Raw station downloads stop at the configured limit (100,000 readings by default).
+    </p>
+
+    <h2>Where do I get an API token?</h2>
+    <p>
+        Create an account at
+        <a href="https://sensors.africa" target="_blank" rel="noopener">sensors.africa</a>
+        and copy the token from your profile. Paste it on the
+        <a href="/settings?prompt=1">Settings</a> page.
+    </p>
+</div>
+{% endblock %}

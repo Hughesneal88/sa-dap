@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card prose">
+    <h2>Sensors.AFRICA Dashboard</h2>
+    <p>
+        A small dashboard for the Afri-SET team. It reads air quality data from the
+        sensors.AFRICA API v2, draws comparisons by year, month and day, and lets you
+        download the data as CSV or JSON.
+    </p>
+
+    <h2>Views</h2>
+    <ul>
+        <li><strong>Yearly</strong> – average value per month for several years, plus a daily value and temperature scatter plot.</li>
+        <li><strong>Monthly</strong> – daily minimum and maximum ranges for two months.</li>
+        <li><strong>Daily</strong> – hourly ranges for one day, and raw readings per station.</li>
+    </ul>
+
+    <h2>Source code layout</h2>
+    <ul>
+        <li><code>app/services/sensors_client.py</code> – API client, pagination and cache.</li>
+        <li><code>app/services/aqi.py</code> – concentration to AQI conversion.</li>
+        <li><code>app/api/routes.py</code> – JSON endpoints.</li>
+        <li><code>app/templates</code> and <code>app/static</code> – pages and charts.</li>
+    </ul>
+
+    <h2>API base URL</h2>
+    <p><code>{{ base_url }}</code></p>
+</div>
+{% endblock %}

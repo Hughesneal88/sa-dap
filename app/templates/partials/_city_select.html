@@ -1,0 +1,13 @@
+<div class="field-row">
+    <label for="city">Station</label>
+    <select id="city" name="city">
+        {% if not cities %}
+        <option value="">No stations available</option>
+        {% endif %}
+        {% for city in cities %}
+        <option value="{{ city.slug }}"{% if city.slug == defaults.city %} selected{% endif %}>
+            {{ city.name }} ({{ city.station_count }} station{{ '' if city.station_count == 1 else 's' }})
+        </option>
+        {% endfor %}
+    </select>
+</div>

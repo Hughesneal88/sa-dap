@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-grid">
+    <aside class="card filters">
+        <p class="filters-note">
+            Look at one day for one city, hour by hour. You can also download the raw
+            readings of a single station for that day.
+        </p>
+
+        {% include "partials/_data_notice.html" %}
+
+        <form id="filters" class="filters-form">
+            {% include "partials/_city_select.html" %}
+
+            <div class="field-row">
+                <label for="value_type">Pollutant</label>
+                <select id="value_type" name="value_type">
+                    {% for pollutant in pollutants %}
+                    <option value="{{ pollutant.code }}"{% if pollutant.code == defaults.value_type %} selected{% endif %}>{{ pollutant.label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field-row">
+                <label for="units">Units</label>
+                <select id="units" name="units">
+                    <option value="aqi"{% if defaults.units == 'aqi' %} selected{% endif %}>AQI</option>
+                    <option value="raw"{% if defaults.units == 'raw' %} selected{% endif %}>µg/m³ (raw)</option>
+                </select>
+            </div>
+
+            <div class="field-row">
+                <label for="date">Day</label>
+                <input type="date" id="date" name="date" value="{{ defaults.day }}">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update charts</button>
+            {% include "partials/_download_row.html" %}
+        </form>
+
+        <hr class="filters-rule">
+
+        <div class="sub-block">
+            <h3>Raw station data</h3>
+            <p class="sub-note">Every reading of one station for the selected day.</p>
+            <div class="field-row">
+                <label for="station">Station</label>
+                <select id="station" name="station"></select>
+            </div>
+            <div class="download-row">
+                <span>Download:</span>
+                <button type="button" class="btn btn-secondary btn-small" id="raw-csv"
+                        aria-label="Download raw station readings as CSV">CSV</button>
+                <button type="button" class="btn btn-secondary btn-small" id="raw-json"
+                        aria-label="Download raw station readings as JSON">JSON</button>
+            </div>
+        </div>
+    </aside>
+
+    <section class="charts">
+        <div class="card chart-card">
+            <h2 class="chart-title" id="title-value">Hourly range</h2>
+            <div class="plot" id="chart-value" role="img" aria-label="Hourly measurement range"></div>
+        </div>
+
+        <div class="card chart-card">
+            <h2 class="chart-title" id="title-temperature">Hourly temperature</h2>
+            <div class="plot" id="chart-temperature" role="img" aria-label="Hourly temperature range"></div>
+        </div>
+
+    </section>
+</div>
+
+    <div class="stat-cards">
+        <article class="card stat-card">
+        <h3>Max</h3>
+        <p class="stat-value" id="stat-max">–</p>
+        <p class="stat-date" id="stat-max-date"></p>
+        </article>
+        <article class="card stat-card">
+        <h3>Min</h3>
+        <p class="stat-value" id="stat-min">–</p>
+        <p class="stat-date" id="stat-min-date"></p>
+        </article>
+        <article class="card stat-card">
+        <h3>Average</h3>
+        <p class="stat-value" id="stat-avg">–</p>
+        <p class="stat-date" id="stat-avg-date"></p>
+        </article>
+    </div>
+
+{% endblock %}

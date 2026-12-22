@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-grid">
+    <aside class="card filters">
+        <p class="filters-note">
+            Compare two months for one city. Each band shows the daily
+            minimum and maximum, with the average drawn in the middle.
+        </p>
+
+        {% include "partials/_data_notice.html" %}
+
+        <form id="filters" class="filters-form">
+            {% include "partials/_city_select.html" %}
+
+            <div class="field-row">
+                <label for="value_type">Pollutant</label>
+                <select id="value_type" name="value_type">
+                    {% for pollutant in pollutants %}
+                    <option value="{{ pollutant.code }}"{% if pollutant.code == defaults.value_type %} selected{% endif %}>{{ pollutant.label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field-row">
+                <label for="units">Units</label>
+                <select id="units" name="units">
+                    <option value="aqi"{% if defaults.units == 'aqi' %} selected{% endif %}>AQI</option>
+                    <option value="raw"{% if defaults.units == 'raw' %} selected{% endif %}>µg/m³ (raw)</option>
+                </select>
+            </div>
+
+            <div class="field-row stacked">
+                <label for="month_a">Compare</label>
+                <div class="year-range year-range-months">
+                    <input type="month" id="month_a" name="month_a" value="{{ defaults.month_a }}">
+                    <span class="range-sep">to</span>
+                    <input type="month" id="month_b" name="month_b" value="{{ defaults.month_b }}">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update charts</button>
+            {% include "partials/_download_row.html" %}
+        </form>
+    </aside>
+
+    <section class="charts">
+        <div class="card chart-card">
+            <h2 class="chart-title" id="title-value">Range comparison</h2>
+            <div class="plot" id="chart-value" role="img" aria-label="Measurement range per day"></div>
+        </div>
+
+        <div class="card chart-card">
+            <h2 class="chart-title" id="title-temperature">Temperature range comparison</h2>
+            <div class="plot" id="chart-temperature" role="img" aria-label="Temperature range per day"></div>
+        </div>
+    </section>
+</div>
+
+{% endblock %}

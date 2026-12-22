@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card settings-card">
+    <h2>API configuration</h2>
+    <p class="sub-note">
+        The token stays in the server process memory. It is never sent to the browser
+        and never written to disk.
+    </p>
+
+    {% if saved %}
+    <div class="notice notice-success">Settings saved.</div>
+    {% endif %}
+    {% if error %}
+    <div class="notice notice-error">{{ error }}</div>
+    {% endif %}
+    {% if prompt %}
+    <div class="notice notice-warning">A sensors.AFRICA API token is needed before charts can load.</div>
+    {% endif %}
+    {% if token_saved %}
+    <div class="notice notice-success">A token is active: <code>{{ masked_token }}</code></div>
+    {% endif %}
+
+    <form method="post" action="/settings" class="settings-form">
+        <div class="field-row stacked">
+            <label for="new_token">API token</label>
+            <input type="password" id="new_token" name="new_token" autocomplete="off"
+                   placeholder="{% if token_saved %}Leave empty to keep the current token{% else %}Paste your sensors.AFRICA token{% endif %}">
+        </div>
+
+        <div class="field-row stacked">
+            <label for="new_base_url">API base URL</label>
+            <input type="url" id="new_base_url" name="new_base_url" value="{{ api_base_url }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save settings</button>
+        <a class="btn btn-secondary" href="/">Back to dashboard</a>
+    </form>
+
+    <h3>Create a token from your account</h3>
+    <p class="sub-note">
+        Enter your sensors.AFRICA username and password. The server exchanges them for an
+        API token and stores it in memory.
+    </p>
+    <form method="post" action="/settings" class="settings-form">
+        <div class="field-row stacked">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" autocomplete="username">
+        </div>
+
+        <div class="field-row stacked">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password">
+        </div>
+
+        <input type="hidden" name="new_base_url" value="{{ api_base_url }}">
+        <button type="submit" class="btn btn-primary">Create token</button>
+    </form>
+
+    <p class="sub-note">
+        Get a token from <a href="https://sensors.africa" target="_blank" rel="noopener">sensors.africa</a>.
+        The token is lost when the server restarts; set <code>API_TOKEN</code> in
+        <code>.env</code> to keep it across restarts.
+    </p>
+</div>
+{% endblock %}

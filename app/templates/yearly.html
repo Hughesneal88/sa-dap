@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-grid">
+    <aside class="card filters">
+        <p class="filters-note">
+            Compare one measurement across years. Bars show the average of each month,
+            the scatter plot pairs each day’s value with that day’s minimum temperature.
+        </p>
+
+        {% include "partials/_data_notice.html" %}
+
+        <form id="filters" class="filters-form">
+            {% include "partials/_city_select.html" %}
+
+            <div class="field-row">
+                <label for="value_type">Pollutant</label>
+                <select id="value_type" name="value_type">
+                    {% for pollutant in pollutants %}
+                    <option value="{{ pollutant.code }}"{% if pollutant.code == defaults.value_type %} selected{% endif %}>{{ pollutant.label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field-row">
+                <label for="units">Units</label>
+                <select id="units" name="units">
+                    <option value="aqi"{% if defaults.units == 'aqi' %} selected{% endif %}>AQI</option>
+                    <option value="raw"{% if defaults.units == 'raw' %} selected{% endif %}>µg/m³ (raw)</option>
+                </select>
+            </div>
+
+            <div class="field-row">
+                <label for="from_year">Years</label>
+                <div class="year-range">
+                    <select id="from_year" name="from_year">
+                        {% for year in range(2015, defaults.to_year + 1) %}
+                        <option value="{{ year }}"{% if year == defaults.from_year %} selected{% endif %}>{{ year }}</option>
+                        {% endfor %}
+                    </select>
+                    <span class="range-sep">to</span>
+                    <select id="to_year" name="to_year">
+                        {% for year in range(2015, defaults.to_year + 1) %}
+                        <option value="{{ year }}"{% if year == defaults.to_year %} selected{% endif %}>{{ year }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update charts</button>
+            {% include "partials/_download_row.html" %}
+        </form>
+    </aside>
+
+    <section class="charts">
+        <div class="card chart-card">
+            <h2 class="chart-title" id="title-months">Average monthly value by year</h2>
+            <div class="plot" id="chart-months" role="img" aria-label="Monthly averages by year"></div>
+        </div>
+
+        <div class="card chart-card">
+            <h2 class="chart-title" id="title-scatter">Value and temperature comparison</h2>
+            <div class="plot" id="chart-scatter" role="img" aria-label="Daily value against minimum temperature"></div>
+        </div>
+
+    </section>
+</div>
+
+    <div class="stat-cards">
+        <article class="card stat-card">
+        <h3>Max</h3>
+        <p class="stat-value" id="stat-max">–</p>
+        <p class="stat-date" id="stat-max-date"></p>
+        </article>
+        <article class="card stat-card">
+        <h3>Min</h3>
+        <p class="stat-value" id="stat-min">–</p>
+        <p class="stat-date" id="stat-min-date"></p>
+        </article>
+        <article class="card stat-card">
+        <h3>Average</h3>
+        <p class="stat-value" id="stat-avg">–</p>
+        <p class="stat-date" id="stat-avg-date"></p>
+        </article>
+    </div>
+
+{% endblock %}

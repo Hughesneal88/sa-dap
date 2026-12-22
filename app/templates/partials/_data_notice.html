@@ -1,0 +1,12 @@
+{% if not token_configured %}
+<div class="notice notice-warning">
+    <strong>No API token.</strong>
+    Charts need a sensors.AFRICA token. Add it on the <a href="/settings?prompt=1">Settings</a> page.
+</div>
+{% endif %}
+{% if cities_error %}
+<div class="notice notice-warning">
+    {{ cities_error }}
+    <a href="{{ request.url.path }}">Try again</a>
+</div>
+{% endif %}
